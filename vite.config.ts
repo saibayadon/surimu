@@ -1,6 +1,7 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import type { UserConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(
   ({ mode }) =>
@@ -8,7 +9,7 @@ export default defineConfig(
       resolve: {
         conditions: mode === 'test' ? ['browser'] : []
       },
-      plugins: [sveltekit()],
+      plugins: [tailwindcss(), sveltekit()],
       test: {
         include: ['src/**/*.{test,spec}.{js,ts}'],
         environment: 'jsdom',
