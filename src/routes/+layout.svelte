@@ -1,15 +1,16 @@
-<script>
-  import '$css/app.css';
+<script lang="ts">
+  import './layout.css';
+  import favicon from '#lib/assets/favicon.png?no-inline';
+
+  import type { LayoutProps } from './$types';
+
+  let { children }: LayoutProps = $props();
 </script>
 
-<main>
-  <div style="display: contents">
-    <slot />
-  </div>
-</main>
+<svelte:head>
+  <link rel="icon" href={favicon} />
+</svelte:head>
 
-<style lang="postcss">
-  :global(html) {
-    background-color: var(--color-gray-100);
-  }
-</style>
+<main class="p-5 font-mono">
+  {@render children()}
+</main>
