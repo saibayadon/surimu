@@ -1,10 +1,28 @@
 .DS_Store
 node_modules
-/build
+.zed
+
+# Build output
 /.svelte-kit
+/build
 /package
+.netlify
+.output
+.vercel
+.wrangler
+
+# Env
 .env
 .env.*
 !.env.example
+!.env.test
+
+# Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Tests
+.vitest
+blob-report
+playwright-report
+test-results
